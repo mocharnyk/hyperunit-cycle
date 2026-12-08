@@ -1,6 +1,6 @@
 # HyperUnit
 
-Дашборд для циклу гаманця: Bitget → Unit → Hyperliquid → Bitget.
+Софт для циклу гаманця: Bitget → Unit → Hyperliquid → Bitget.
 Код репозиторію за ліцензією MIT, на публічних API, без builder fee.
 
 ## Локально
