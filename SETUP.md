@@ -1,9 +1,9 @@
 # HyperUnit
 
-Софт для циклу гаманця: Bitget → Unit → Hyperliquid → Bitget.
-Код репозиторію за ліцензією MIT, на публічних API, без builder fee.
+Software for the wallet cycle: Bitget → Unit → Hyperliquid → Bitget.
+The repository is MIT-licensed, talks to public APIs, and does not use a builder fee.
 
-## Локально
+## Locally
 
 ```bash
 python -m venv .venv
@@ -13,31 +13,31 @@ chmod 600 .env
 .venv/bin/python -m uvicorn hu.main:create_app --factory --host 127.0.0.1 --port 8820
 ```
 
-Відкрий `http://127.0.0.1:8820`.
+Open `http://127.0.0.1:8820`.
 
-`HU_MASTER_KEY` створюється при першому старті і дописується в `.env`. Без нього збережені ключі не розшифрувати. Файл `.env` у git не потрапляє. Збережи його копію окремо.
+`HU_MASTER_KEY` is created on first start and appended to `.env`. Encrypted keys cannot be recovered without it. `.env` is gitignored. Keep a separate copy.
 
-Для локального запуску в `.env` має бути `HU_REQUIRE_PANEL_USER=0`. Що це означає — у розділі «Безпека».
+For a local run, `.env` must include `HU_REQUIRE_PANEL_USER=0`. What that means is in Security below.
 
-Ключі Bitget і Telegram вводь у дашборді, розділ «Параметри». Вони шифруються і назад не показуються.
+Enter Bitget and Telegram keys in the UI, under Settings. They are encrypted and never shown again.
 
-## Безпека
+## Security
 
-У дашборда немає власного логіна.
+The UI has no login of its own.
 
-Запускай лише з `--host 127.0.0.1`. Ніколи не відкривай порт в інтернет напряму.
+Run only with `--host 127.0.0.1`. Never expose the port to the internet.
 
-`HU_REQUIRE_PANEL_USER=0` означає: будь-хто з доступом до порту керує гаманцями й ключами.
+`HU_REQUIRE_PANEL_USER=0` means anyone who can reach the port can control wallets and keys.
 
-Заголовок `X-Panel-User` легко підробити, тож `HU_REQUIRE_PANEL_USER=1` захищає лише за зворотним проксі з власним входом, який сам ставить цей заголовок і вирізає його з вхідних запитів.
+The `X-Panel-User` header is easy to spoof, so `HU_REQUIRE_PANEL_USER=1` only helps behind a reverse proxy with its own login that sets this header and strips it from incoming requests.
 
-`.env` (зокрема `HU_MASTER_KEY`) не комітити і зберігати копію окремо.
+Do not commit `.env` (including `HU_MASTER_KEY`). Keep a backup copy.
 
 ## Bitget
 
-Права ключа: Spot (читання і торгівля) і Withdraw. У вайтлист IP ключа постав публічну адресу машини, з якої йдуть запити. Кожну адресу гаманця додай у вайтлист виводу, мережа ETH (ERC-20). «Адреса повернення» — депозитна адреса ETH на Bitget.
+Key permissions: Spot (read and trade) and Withdraw. Whitelist the public IP of the machine that sends requests. Add every wallet address to the withdrawal whitelist, network ETH (ERC-20). “Return address” is the Bitget ETH deposit address.
 
-## Тести
+## Tests
 
 ```bash
 python -m pytest tests
